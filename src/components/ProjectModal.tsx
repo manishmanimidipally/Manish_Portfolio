@@ -37,11 +37,11 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
       onClick={onClose}
     >
       <div
-        className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-hairline bg-surface shadow-elevated"
+        className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-hairline bg-card shadow-elevated"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Sticky Header */}
-        <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-hairline bg-surface/95 px-6 py-5 backdrop-blur-sm">
+        <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-hairline bg-card/95 px-6 py-5 backdrop-blur-sm">
           <div>
             <div className="flex items-center gap-2.5 font-mono text-xs text-accent">
               <span>PROJECT {project.index}</span>

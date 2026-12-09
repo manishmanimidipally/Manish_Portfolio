@@ -4,21 +4,22 @@ export default {
   theme: {
     extend: {
       colors: {
-        paper: '#FAF9F6',
-        surface: '#FFFFFF',
-        stone: '#F3F1EC',
+        paper: '#E8DCCB',
+        surface: '#F1E8DC',
+        card: '#FAF7F2',
+        stone: '#DFD1BE',
         ink: {
-          DEFAULT: '#0F172A',
-          muted: '#334155',
-          subtle: '#64748B',
+          DEFAULT: '#29231F',
+          muted: '#524942',
+          subtle: '#685E55',
         },
         accent: {
-          DEFAULT: '#1D4ED8',
-          hover: '#1E40AF',
-          soft: '#EFF6FF',
-          border: '#DBEAFE',
+          DEFAULT: '#8B5E3C',
+          hover: '#6E472B',
+          soft: '#EFE3D2',
+          border: '#CBB8A0',
         },
-        hairline: '#E5E3DC',
+        hairline: '#D5C5B1',
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
@@ -26,8 +27,8 @@ export default {
         mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       boxShadow: {
-        card: '0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03)',
-        elevated: '0 10px 30px -10px rgba(15, 23, 42, 0.12), 0 2px 8px rgba(15, 23, 42, 0.04)',
+        card: '0 1px 2px rgba(41, 37, 31, 0.05), 0 4px 12px -2px rgba(41, 37, 31, 0.05)',
+        elevated: '0 10px 30px -10px rgba(41, 37, 31, 0.14), 0 2px 8px rgba(41, 37, 31, 0.05)',
       },
     },
   },

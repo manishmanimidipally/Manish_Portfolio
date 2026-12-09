@@ -22,7 +22,7 @@ export function About() {
           </Reveal>
 
           <Reveal className="lg:col-span-5" delay={0.08}>
-            <div className="overflow-hidden rounded-xl border border-hairline bg-paper">
+            <div className="overflow-hidden rounded-xl border border-hairline bg-card">
               <div className="border-b border-hairline bg-stone/70 px-5 py-3">
                 <span className="font-mono text-xs font-medium uppercase tracking-wider text-ink-subtle">
                   Developer Profile

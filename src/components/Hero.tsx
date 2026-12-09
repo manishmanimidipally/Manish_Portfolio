@@ -21,7 +21,7 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-hairline bg-surface px-3.5 py-1.5 shadow-card">
+            <div className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-hairline bg-card px-3.5 py-1.5 shadow-card">
               <span className="relative flex h-2 w-2" aria-hidden="true">
                 <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-600" />
@@ -140,7 +140,7 @@ export function Hero() {
                   aria-hidden="true"
                 />
 
-                <figure className="relative overflow-hidden rounded-xl border border-hairline bg-surface p-2.5 shadow-elevated">
+                <figure className="relative overflow-hidden rounded-xl border border-hairline bg-card p-2.5 shadow-elevated">
                   <div className="overflow-hidden rounded-lg bg-ink">
                     <img
                       src={manishPortrait}

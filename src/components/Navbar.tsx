@@ -58,10 +58,8 @@ export function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-40 border-b transition-colors duration-200 ${
-        scrolled
-          ? 'border-hairline bg-paper/95 backdrop-blur-sm'
-          : 'border-hairline/70 bg-paper/90 backdrop-blur-sm'
+      className={`sticky top-0 z-40 border-b bg-paper transition-colors duration-200 ${
+        scrolled ? 'border-hairline shadow-card' : 'border-hairline'
       }`}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
@@ -69,7 +67,7 @@ export function Navbar() {
           href="#home"
           className="group flex items-center gap-2.5 text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-md border border-ink/15 bg-surface font-mono text-xs font-semibold text-ink transition-colors group-hover:border-accent group-hover:text-accent">
+          <span className="flex h-8 w-8 items-center justify-center rounded-md border border-ink/20 bg-card font-mono text-xs font-semibold text-ink transition-colors group-hover:border-accent group-hover:text-accent">
             MM
           </span>
           <span className="font-display text-sm font-bold tracking-tight text-ink sm:text-base">

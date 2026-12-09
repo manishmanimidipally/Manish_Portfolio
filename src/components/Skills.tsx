@@ -41,7 +41,7 @@ export function Skills() {
                 category.id === 'additional' ? 'sm:col-span-2 lg:col-span-3' : undefined
               }
             >
-              <div className="flex h-full flex-col justify-between rounded-xl border border-hairline bg-surface p-6 shadow-card transition-colors hover:border-ink/25">
+              <div className="flex h-full flex-col justify-between rounded-xl border border-hairline bg-card p-6 shadow-card transition-colors hover:border-ink/25">
                 <div>
                   <div className="flex items-center gap-2.5">
                     <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-accent-border bg-accent-soft">

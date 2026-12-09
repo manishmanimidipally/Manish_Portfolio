@@ -118,7 +118,7 @@ export function Contact() {
           {/* Direct Contact Details */}
           <Reveal className="lg:col-span-5">
             <div className="space-y-6">
-              <div className="rounded-xl border border-hairline bg-paper p-6">
+              <div className="rounded-xl border border-hairline bg-card p-6">
                 <div className="font-mono text-xs font-medium uppercase tracking-wider text-ink-subtle">
                   Direct Contact
                 </div>
@@ -186,7 +186,7 @@ export function Contact() {
                 </div>
               </div>
 
-              <div className="rounded-xl border border-hairline bg-paper p-6">
+              <div className="rounded-xl border border-hairline bg-card p-6">
                 <div className="font-mono text-xs font-medium uppercase tracking-wider text-ink-subtle">
                   Connect Online
                 </div>
@@ -239,7 +239,7 @@ export function Contact() {
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="rounded-2xl border border-hairline bg-paper p-6 shadow-card sm:p-8"
+              className="rounded-2xl border border-hairline bg-card p-6 shadow-card sm:p-8"
             >
               <div className="mb-6 flex items-center justify-between border-b border-hairline pb-4">
                 <div>

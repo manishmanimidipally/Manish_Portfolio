@@ -31,9 +31,9 @@ export function Projects() {
 
             return (
               <Reveal key={project.id} delay={idx * 0.05} className="flex">
-                <article className="flex h-full w-full flex-col overflow-hidden rounded-2xl border border-hairline bg-paper shadow-card transition-colors hover:border-ink/25">
+                <article className="flex h-full w-full flex-col overflow-hidden rounded-2xl border border-hairline bg-card shadow-card transition-colors hover:border-ink/25">
                   {/* Top Bar: Project Index / Category / Year + Poster/Architecture Switcher */}
-                  <div className="flex flex-nowrap items-center justify-between gap-2 border-b border-hairline bg-surface px-4 py-3 sm:px-5">
+                  <div className="flex flex-nowrap items-center justify-between gap-2 border-b border-hairline bg-card px-4 py-3 sm:px-5">
                     <div className="flex min-w-0 items-center gap-1.5 font-mono text-xs text-ink-subtle">
                       <span className="shrink-0 font-semibold text-accent">{project.index}</span>
                       <span className="shrink-0">/</span>
@@ -92,9 +92,9 @@ export function Projects() {
                         </div>
                       </button>
                     ) : (
-                      <div className="space-y-3 bg-paper p-4">
+                      <div className="space-y-3 bg-surface p-4">
                         <ArchitectureDiagram type={project.architectureType} compact />
-                        <div className="rounded-lg border border-hairline bg-surface p-3">
+                        <div className="rounded-lg border border-hairline bg-card p-3">
                           <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-subtle">
                             Architecture Notes
                           </div>
@@ -189,7 +189,7 @@ export function Projects() {
                         <button
                           type="button"
                           onClick={() => setSelectedProject(project)}
-                          className="inline-flex items-center gap-1.5 rounded-md border border-hairline bg-surface px-3 py-2 text-xs font-medium text-ink transition-colors hover:border-ink/35 hover:bg-stone sm:text-[13px]"
+                          className="inline-flex items-center gap-1.5 rounded-md border border-hairline bg-card px-3 py-2 text-xs font-medium text-ink transition-colors hover:border-ink/35 hover:bg-stone sm:text-[13px]"
                         >
                           <Maximize2 className="h-3.5 w-3.5 text-ink-muted" aria-hidden="true" />
                           <span>Project Details</span>

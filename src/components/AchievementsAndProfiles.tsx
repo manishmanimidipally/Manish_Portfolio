@@ -87,7 +87,7 @@ export function AchievementsAndProfiles() {
   return (
     <section
       id="achievements"
-      className="border-b border-hairline bg-paper py-20 lg:py-24"
+      className="border-b border-hairline bg-surface py-20 lg:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
@@ -100,7 +100,7 @@ export function AchievementsAndProfiles() {
         {/* Dedicated International Research Highlight */}
         {conferenceAchievement && (
           <Reveal className="mb-10">
-            <div className="overflow-hidden rounded-2xl border border-accent-border bg-surface shadow-card">
+            <div className="overflow-hidden rounded-2xl border border-accent-border bg-card shadow-card">
               <div className="grid gap-6 p-6 sm:p-8 lg:grid-cols-12 lg:items-center">
                 <div className="lg:col-span-8">
                   <div className="inline-flex items-center gap-2 rounded-full border border-accent-border bg-accent-soft px-3 py-1 font-mono text-xs font-medium text-accent">
@@ -148,7 +148,7 @@ export function AchievementsAndProfiles() {
         <div className="mb-14 grid gap-4 sm:grid-cols-2">
           {otherCertifications.map((cert, idx) => (
             <Reveal key={cert.title} delay={idx * 0.04}>
-              <div className="flex h-full flex-col justify-between rounded-xl border border-hairline bg-surface p-5 shadow-card">
+              <div className="flex h-full flex-col justify-between rounded-xl border border-hairline bg-card p-5 shadow-card">
                 <div>
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-2">
@@ -169,7 +169,7 @@ export function AchievementsAndProfiles() {
 
         {/* Coding Profiles & GitHub Repositories */}
         <Reveal>
-          <div className="rounded-2xl border border-hairline bg-surface p-6 shadow-card sm:p-8">
+          <div className="rounded-2xl border border-hairline bg-card p-6 shadow-card sm:p-8">
             <div className="flex flex-col gap-4 border-b border-hairline pb-6 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <div className="flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-wider text-accent">

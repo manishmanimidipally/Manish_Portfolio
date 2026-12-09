@@ -26,7 +26,7 @@ export function ExperienceAndEducation() {
             <div className="space-y-6">
               {INTERNSHIP_EXPERIENCE.map((item, idx) => (
                 <Reveal key={`${item.company}-${item.duration}`} delay={idx * 0.05}>
-                  <div className="relative rounded-2xl border border-hairline bg-surface p-6 shadow-card sm:p-8">
+                  <div className="relative rounded-2xl border border-hairline bg-card p-6 shadow-card sm:p-8">
                     <span
                       className={`absolute -left-[22px] top-8 flex h-5 w-5 items-center justify-center rounded-full border sm:-left-[27px] ${
                         idx === 0
@@ -124,7 +124,7 @@ export function ExperienceAndEducation() {
       </section>
 
       {/* Education Section */}
-      <section id="education" className="border-b border-hairline bg-surface py-20 lg:py-24">
+      <section id="education" className="border-b border-hairline bg-paper py-20 lg:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             index="05"
@@ -142,7 +142,7 @@ export function ExperienceAndEducation() {
             <div className="space-y-6">
               {EDUCATION_LIST.map((edu, idx) => (
                 <Reveal key={edu.institution} delay={idx * 0.05}>
-                  <div className="relative rounded-xl border border-hairline bg-paper p-6 transition-colors hover:border-ink/25">
+                  <div className="relative rounded-xl border border-hairline bg-card p-6 transition-colors hover:border-ink/25">
                     <span
                       className={`absolute -left-[22px] top-7 flex h-5 w-5 items-center justify-center rounded-full border sm:-left-[27px] ${
                         idx === 0
