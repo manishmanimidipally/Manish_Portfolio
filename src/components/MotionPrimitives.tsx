@@ -27,13 +27,12 @@ export function Reveal({ children, className = '', delay = 0 }: RevealProps) {
   );
 }
 
-type SectionTone = 'navy' | 'teal' | 'terracotta' | 'lavender';
+type SectionTone = 'brown' | 'sage' | 'espresso';
 
 const TONE_CLASSES: Record<SectionTone, { text: string; bar: string }> = {
-  navy: { text: 'text-navy', bar: 'bg-navy/40' },
-  teal: { text: 'text-teal', bar: 'bg-teal/40' },
-  terracotta: { text: 'text-terracotta', bar: 'bg-terracotta/40' },
-  lavender: { text: 'text-lavender', bar: 'bg-lavender/40' },
+  brown: { text: 'text-brown', bar: 'bg-brown/50' },
+  sage: { text: 'text-sage-dark', bar: 'bg-sage/50' },
+  espresso: { text: 'text-brown-dark', bar: 'bg-brown-dark/40' },
 };
 
 interface SectionHeaderProps {
@@ -49,7 +48,7 @@ export function SectionHeader({
   eyebrow,
   title,
   description,
-  tone = 'navy',
+  tone = 'brown',
 }: SectionHeaderProps) {
   const palette = TONE_CLASSES[tone];
 
@@ -63,11 +62,11 @@ export function SectionHeader({
         <span>{eyebrow}</span>
       </div>
       <div className="flex flex-col gap-2.5 md:flex-row md:items-end md:justify-between md:gap-8">
-        <h2 className="font-display text-2xl font-bold tracking-tight text-charcoal sm:text-3xl lg:text-[2.15rem]">
+        <h2 className="font-display text-2xl font-bold tracking-tight text-espresso sm:text-3xl lg:text-[2.15rem]">
           {title}
         </h2>
         {description && (
-          <p className="max-w-xl text-sm leading-relaxed text-ink-muted sm:text-[0.95rem]">
+          <p className="max-w-xl text-sm leading-relaxed text-espresso-subtle sm:text-[0.95rem]">
             {description}
           </p>
         )}

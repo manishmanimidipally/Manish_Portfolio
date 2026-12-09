@@ -8,10 +8,10 @@ import { Reveal, SectionHeader } from './MotionPrimitives';
 import { ProjectModal } from './ProjectModal';
 
 const CATEGORY_BADGE_MAP: Record<string, string> = {
-  'train-fullstack': 'border-teal-border bg-teal-soft text-teal',
-  'hotel-api': 'border-navy-border bg-navy-soft text-navy',
-  'event-jdbc': 'border-terracotta-border bg-terracotta-soft text-terracotta',
-  'breast-cancer-ml': 'border-lavender-border bg-lavender-soft text-lavender',
+  'train-fullstack': 'border-sage-border bg-sage-soft text-sage-darker',
+  'hotel-api': 'border-brown-border bg-brown-soft text-brown-dark',
+  'event-jdbc': 'border-brown-border bg-brown-soft text-brown-dark',
+  'breast-cancer-ml': 'border-sage-border bg-sage-soft text-sage-darker',
 };
 
 export function Projects() {
@@ -27,7 +27,7 @@ export function Projects() {
   return (
     <section
       id="projects"
-      className="border-b border-hairline bg-gradient-to-b from-surface via-paper to-stone/50 py-14 sm:py-16 lg:py-20"
+      className="scroll-mt-16 border-b border-hairline bg-almond py-14 sm:py-16 lg:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
@@ -35,7 +35,7 @@ export function Projects() {
           eyebrow="Featured Projects"
           title="Selected Engineering Work"
           description="Full-stack platforms, layered backend architectures, and machine learning pipelines verified directly against source repositories."
-          tone="terracotta"
+          tone="espresso"
         />
 
         <div className="grid gap-6 md:grid-cols-2">
@@ -43,21 +43,36 @@ export function Projects() {
             const mediaMode = viewModeByProject[project.id] ?? 'poster';
             const badgeClass =
               CATEGORY_BADGE_MAP[project.architectureType] ??
-              'border-navy-border bg-navy-soft text-navy';
+              'border-brown-border bg-brown-soft text-brown-dark';
 
             return (
               <Reveal key={project.id} delay={idx * 0.05} className="flex">
-                <article className="flex h-full w-full flex-col overflow-hidden rounded-2xl border border-hairline bg-surface shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:border-navy/25 hover:shadow-elevated">
-                  {/* Top Media Frame: Poster / Interactive Architecture Switcher */}
-                  <div className="relative border-b border-hairline bg-stone/40">
-                    <div className="absolute right-3 top-3 z-10 inline-flex rounded-lg border border-hairline bg-surface/95 p-0.5 shadow-sm backdrop-blur-sm">
+                <article className="flex h-full w-full flex-col overflow-hidden rounded-2xl border border-brown-border bg-card shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:border-brown hover:shadow-elevated">
+                  {/* Card Top Bar: Metadata & High-Contrast Media Toggle */}
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline bg-sand/90 px-4 py-2.5 sm:px-5">
+                    <div className="flex items-center gap-2 font-mono text-xs text-espresso-subtle">
+                      <span className="font-bold text-espresso">{project.index}</span>
+                      <span>/</span>
+                      <span>{project.year}</span>
+                      <span
+                        className={`ml-1 rounded-full border px-2 py-0.5 text-[11px] font-semibold ${badgeClass}`}
+                      >
+                        {project.category}
+                      </span>
+                    </div>
+
+                    <div
+                      className="inline-flex items-center gap-1.5"
+                      role="group"
+                      aria-label={`View mode for ${project.title}`}
+                    >
                       <button
                         type="button"
                         onClick={() => toggleMediaView(project.id, 'poster')}
-                        className={`rounded-md px-2.5 py-1 font-mono text-[11px] font-medium transition-colors ${
+                        className={`inline-flex h-8 items-center rounded-md border-[1.5px] px-3 font-mono text-[11px] font-semibold transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#172033] active:scale-[0.98] ${
                           mediaMode === 'poster'
-                            ? 'bg-navy text-white'
-                            : 'text-ink-muted hover:text-charcoal'
+                            ? 'border-[#7A4E2D] bg-[#DFC3A0] text-[#172033] shadow-sm'
+                            : 'border-[#9C846B] bg-[#FFF9F0] text-[#172033] hover:border-[#7A4E2D] hover:bg-[#EFE2D0]'
                         }`}
                       >
                         Poster
@@ -65,25 +80,28 @@ export function Projects() {
                       <button
                         type="button"
                         onClick={() => toggleMediaView(project.id, 'architecture')}
-                        className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 font-mono text-[11px] font-medium transition-colors ${
+                        className={`inline-flex h-8 items-center gap-1.5 rounded-md border-[1.5px] px-3 font-mono text-[11px] font-semibold transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#172033] active:scale-[0.98] ${
                           mediaMode === 'architecture'
-                            ? 'bg-teal text-white'
-                            : 'text-ink-muted hover:text-charcoal'
+                            ? 'border-[#4D5D51] bg-[#D0DDD3] text-[#172033] shadow-sm'
+                            : 'border-[#9C846B] bg-[#FFF9F0] text-[#172033] hover:border-[#4D5D51] hover:bg-[#E3EAE4]'
                         }`}
                       >
-                        <Layers className="h-3 w-3" aria-hidden="true" />
+                        <Layers className="h-3.5 w-3.5 text-[#172033]" aria-hidden="true" />
                         <span>Architecture</span>
                       </button>
                     </div>
+                  </div>
 
+                  {/* Media Frame */}
+                  <div className="border-b border-hairline bg-sand/50">
                     {mediaMode === 'poster' ? (
                       <button
                         type="button"
                         onClick={() => setSelectedProject(project)}
-                        className="group block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-navy"
+                        className="group block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brown-dark"
                         aria-label={`Inspect ${project.title} details`}
                       >
-                        <div className="aspect-video w-full overflow-hidden bg-stone">
+                        <div className="aspect-video w-full overflow-hidden bg-sand">
                           <img
                             src={project.posterImage}
                             alt={project.posterAlt}
@@ -93,8 +111,10 @@ export function Projects() {
                         </div>
                       </button>
                     ) : (
-                      <div className="aspect-video overflow-y-auto bg-paper p-3.5 pt-11">
-                        <ArchitectureDiagram type={project.architectureType} compact />
+                      <div className="flex min-h-[230px] items-center justify-center bg-cream p-4">
+                        <div className="w-full">
+                          <ArchitectureDiagram type={project.architectureType} compact />
+                        </div>
                       </div>
                     )}
                   </div>
@@ -102,34 +122,21 @@ export function Projects() {
                   {/* Card Body */}
                   <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
                     <div>
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div className="flex items-center gap-2 font-mono text-xs text-ink-subtle">
-                          <span className="font-bold text-charcoal">{project.index}</span>
-                          <span>/</span>
-                          <span>{project.year}</span>
-                        </div>
-                        <span
-                          className={`rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium ${badgeClass}`}
-                        >
-                          {project.category}
-                        </span>
-                      </div>
-
-                      <h3 className="mt-2.5 font-display text-xl font-bold leading-snug text-charcoal">
+                      <h3 className="font-display text-xl font-bold leading-snug text-espresso">
                         {project.title}
                       </h3>
-                      <p className="mt-0.5 font-mono text-[11px] text-ink-subtle">
+                      <p className="mt-1 font-mono text-[11px] font-medium text-brown">
                         {project.subtitle}
                       </p>
 
                       {project.achievement && (
-                        <div className="mt-3 inline-flex items-start gap-2 rounded-lg border border-lavender-border bg-lavender-soft px-3 py-1.5 text-xs font-medium text-lavender-dark">
+                        <div className="mt-3 inline-flex items-start gap-2 rounded-lg border border-sage-border bg-sage-soft px-3 py-1.5 text-xs font-semibold text-sage-darker">
                           <Award className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                           <span>{project.achievement}</span>
                         </div>
                       )}
 
-                      <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+                      <p className="mt-3 text-sm leading-relaxed text-espresso-muted">
                         {project.shortDescription}
                       </p>
 
@@ -137,10 +144,10 @@ export function Projects() {
                         {project.keyFeatures.slice(0, 3).map((feature) => (
                           <li
                             key={feature}
-                            className="flex items-start gap-2 text-xs leading-relaxed text-ink-muted"
+                            className="flex items-start gap-2 text-xs leading-relaxed text-espresso-muted"
                           >
                             <Check
-                              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal"
+                              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brown"
                               aria-hidden="true"
                             />
                             <span>{feature}</span>
@@ -149,13 +156,13 @@ export function Projects() {
                       </ul>
                     </div>
 
-                    {/* Footer: Tech Stack & Actions */}
+                    {/* Footer: Tech Stack & High-Contrast Actions */}
                     <div className="mt-5 border-t border-hairline pt-4">
                       <div className="flex flex-wrap gap-1.5">
                         {project.techStack.map((tech) => (
                           <span
                             key={tech}
-                            className="rounded-md border border-hairline bg-paper px-2 py-0.5 font-mono text-[11px] font-medium text-ink-muted"
+                            className="rounded-md border border-brown-border bg-sand px-2.5 py-0.5 font-mono text-[11px] font-medium text-espresso"
                           >
                             {tech}
                           </span>
@@ -168,11 +175,11 @@ export function Projects() {
                             href={project.liveDemoUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 rounded-lg bg-terracotta px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-terracotta-dark"
+                            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border-[1.5px] border-[#8B5E3C] bg-[#E8C59E] px-3.5 py-2 text-xs font-semibold text-[#172033] shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:border-[#6B4427] hover:bg-[#DDB282] hover:text-[#172033] hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#172033] active:translate-y-0 active:scale-[0.98] active:bg-[#D1A16D]"
                           >
-                            <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+                            <Play className="h-3.5 w-3.5 fill-[#172033] text-[#172033]" aria-hidden="true" />
                             <span>Live Demo</span>
-                            <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                            <ExternalLink className="h-3.5 w-3.5 text-[#172033]" aria-hidden="true" />
                           </a>
                         )}
 
@@ -180,19 +187,19 @@ export function Projects() {
                           href={project.githubUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-navy px-3.5 py-2 text-xs font-medium text-white shadow-sm transition-colors hover:bg-navy-dark"
+                          className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border-[1.5px] border-[#4D5D51] bg-[#D4E0D7] px-3.5 py-2 text-xs font-semibold text-[#172033] shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:border-[#39473D] hover:bg-[#C2D3C6] hover:text-[#172033] hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#172033] active:translate-y-0 active:scale-[0.98] active:bg-[#B3C7B8]"
                         >
-                          <GitHubIcon className="h-3.5 w-3.5" />
+                          <GitHubIcon className="h-3.5 w-3.5 text-[#172033]" />
                           <span>GitHub</span>
-                          <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                          <ExternalLink className="h-3.5 w-3.5 text-[#172033]" aria-hidden="true" />
                         </a>
 
                         <button
                           type="button"
                           onClick={() => setSelectedProject(project)}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-paper px-3.5 py-2 text-xs font-medium text-charcoal transition-colors hover:border-teal/50 hover:bg-teal-soft hover:text-teal"
+                          className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border-[1.5px] border-[#6E5843] bg-[#EFE2D0] px-3.5 py-2 text-xs font-semibold text-[#172033] shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:border-[#4A3222] hover:bg-[#E2CEB4] hover:text-[#172033] hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#172033] active:translate-y-0 active:scale-[0.98] active:bg-[#D7BE9E]"
                         >
-                          <Maximize2 className="h-3.5 w-3.5 text-teal" aria-hidden="true" />
+                          <Maximize2 className="h-3.5 w-3.5 text-[#172033]" aria-hidden="true" />
                           <span>Details</span>
                         </button>
                       </div>

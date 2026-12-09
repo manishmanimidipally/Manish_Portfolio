@@ -20,59 +20,62 @@ interface CategoryStyle {
 
 const CATEGORY_STYLES: Record<string, CategoryStyle> = {
   languages: {
-    icon: <Code2 className="h-4 w-4 text-navy" aria-hidden="true" />,
-    iconBox: 'border-navy-border bg-navy-soft',
-    topAccent: 'border-t-navy/60',
-    pillHover: 'hover:border-navy/35 hover:text-navy',
+    icon: <Code2 className="h-4 w-4 text-brown-dark" aria-hidden="true" />,
+    iconBox: 'border-brown-border bg-brown-soft',
+    topAccent: 'border-t-brown',
+    pillHover: 'hover:border-brown-dark hover:bg-brown-soft',
   },
   'core-java': {
-    icon: <Cpu className="h-4 w-4 text-navy" aria-hidden="true" />,
-    iconBox: 'border-navy-border bg-navy-soft',
-    topAccent: 'border-t-navy/60',
-    pillHover: 'hover:border-navy/35 hover:text-navy',
+    icon: <Cpu className="h-4 w-4 text-brown-dark" aria-hidden="true" />,
+    iconBox: 'border-brown-border bg-brown-soft',
+    topAccent: 'border-t-brown-dark',
+    pillHover: 'hover:border-brown-dark hover:bg-brown-soft',
   },
   backend: {
-    icon: <Server className="h-4 w-4 text-teal" aria-hidden="true" />,
-    iconBox: 'border-teal-border bg-teal-soft',
-    topAccent: 'border-t-teal/70',
-    pillHover: 'hover:border-teal/40 hover:text-teal',
+    icon: <Server className="h-4 w-4 text-sage-darker" aria-hidden="true" />,
+    iconBox: 'border-sage-border bg-sage-soft',
+    topAccent: 'border-t-sage-dark',
+    pillHover: 'hover:border-sage-dark hover:bg-sage-soft',
   },
   database: {
-    icon: <Database className="h-4 w-4 text-teal" aria-hidden="true" />,
-    iconBox: 'border-teal-border bg-teal-soft',
-    topAccent: 'border-t-teal/70',
-    pillHover: 'hover:border-teal/40 hover:text-teal',
+    icon: <Database className="h-4 w-4 text-sage-darker" aria-hidden="true" />,
+    iconBox: 'border-sage-border bg-sage-soft',
+    topAccent: 'border-t-sage-dark',
+    pillHover: 'hover:border-sage-dark hover:bg-sage-soft',
   },
   frontend: {
-    icon: <Layout className="h-4 w-4 text-terracotta" aria-hidden="true" />,
-    iconBox: 'border-terracotta-border bg-terracotta-soft',
-    topAccent: 'border-t-terracotta/70',
-    pillHover: 'hover:border-terracotta/40 hover:text-terracotta',
+    icon: <Layout className="h-4 w-4 text-brown-dark" aria-hidden="true" />,
+    iconBox: 'border-brown-border bg-brown-soft',
+    topAccent: 'border-t-brown',
+    pillHover: 'hover:border-brown-dark hover:bg-brown-soft',
   },
   tools: {
-    icon: <Wrench className="h-4 w-4 text-terracotta" aria-hidden="true" />,
-    iconBox: 'border-terracotta-border bg-terracotta-soft',
-    topAccent: 'border-t-terracotta/70',
-    pillHover: 'hover:border-terracotta/40 hover:text-terracotta',
+    icon: <Wrench className="h-4 w-4 text-sage-darker" aria-hidden="true" />,
+    iconBox: 'border-sage-border bg-sage-soft',
+    topAccent: 'border-t-sage-dark',
+    pillHover: 'hover:border-sage-dark hover:bg-sage-soft',
   },
   additional: {
-    icon: <Layers className="h-4 w-4 text-lavender" aria-hidden="true" />,
-    iconBox: 'border-lavender-border bg-lavender-soft',
-    topAccent: 'border-t-lavender/70',
-    pillHover: 'hover:border-lavender/40 hover:text-lavender',
+    icon: <Layers className="h-4 w-4 text-brown-dark" aria-hidden="true" />,
+    iconBox: 'border-brown-border bg-brown-soft',
+    topAccent: 'border-t-brown-dark',
+    pillHover: 'hover:border-brown-dark hover:bg-brown-soft',
   },
 };
 
 export function Skills() {
   return (
-    <section id="skills" className="border-b border-hairline bg-paper py-14 sm:py-16 lg:py-20">
+    <section
+      id="skills"
+      className="scroll-mt-16 border-b border-hairline bg-sagewash py-14 sm:py-16 lg:py-20"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           index="02"
           eyebrow="Technical Skills"
           title="Tools & Technologies"
           description="Practical stack organized by backend core, persistence, web foundations, and machine learning."
-          tone="navy"
+          tone="sage"
         />
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -87,7 +90,7 @@ export function Skills() {
                 }
               >
                 <div
-                  className={`flex h-full flex-col justify-between rounded-2xl border border-hairline border-t-2 ${style.topAccent} bg-surface p-5 shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:shadow-elevated sm:p-6`}
+                  className={`flex h-full flex-col justify-start gap-4 rounded-2xl border border-brown-border border-t-[3px] ${style.topAccent} bg-card p-5 shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:shadow-elevated sm:p-6`}
                 >
                   <div>
                     <div className="flex items-center gap-3">
@@ -96,20 +99,20 @@ export function Skills() {
                       >
                         {style.icon}
                       </span>
-                      <h3 className="font-display text-base font-bold text-charcoal">
+                      <h3 className="font-display text-base font-bold text-espresso">
                         {category.title}
                       </h3>
                     </div>
-                    <p className="mt-2.5 text-xs leading-relaxed text-ink-subtle">
+                    <p className="mt-2.5 text-xs leading-relaxed text-espresso-subtle">
                       {category.description}
                     </p>
                   </div>
 
-                  <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={`${category.title} skills`}>
+                  <ul className="flex flex-wrap gap-1.5" aria-label={`${category.title} skills`}>
                     {category.items.map((item) => (
                       <li
                         key={item}
-                        className={`rounded-md border border-hairline bg-paper px-2.5 py-1 font-mono text-xs font-medium text-ink-muted transition-colors ${style.pillHover}`}
+                        className={`rounded-md border border-brown-border bg-sand px-2.5 py-1 font-mono text-xs font-medium text-espresso transition-colors ${style.pillHover}`}
                       >
                         {item}
                       </li>

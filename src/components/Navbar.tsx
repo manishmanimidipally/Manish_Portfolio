@@ -60,19 +60,19 @@ export function Navbar() {
     <header
       className={`sticky top-0 z-40 border-b transition-all duration-200 ${
         scrolled
-          ? 'border-hairline bg-paper/95 shadow-sm backdrop-blur-md'
-          : 'border-hairline/70 bg-paper/85 backdrop-blur-sm'
+          ? 'border-brown-border bg-[#EDE2D0]/95 shadow-card backdrop-blur-md'
+          : 'border-hairline bg-[#F0E6D6]/95 backdrop-blur-sm'
       }`}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <a
           href="#home"
-          className="group flex items-center gap-2.5 text-charcoal focus:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2"
+          className="group flex items-center gap-2.5 text-espresso focus:outline-none focus-visible:ring-2 focus-visible:ring-brown-dark focus-visible:ring-offset-2"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-navy/20 bg-navy font-mono text-xs font-semibold text-white shadow-sm transition-colors group-hover:bg-teal">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-brown-dark bg-brown-dark font-mono text-xs font-semibold text-card shadow-sm transition-colors group-hover:bg-brown">
             MM
           </span>
-          <span className="font-display text-sm font-bold tracking-tight text-charcoal sm:text-base">
+          <span className="font-display text-sm font-bold tracking-tight text-espresso sm:text-base">
             Mamidipally Manish
           </span>
         </a>
@@ -84,10 +84,10 @@ export function Navbar() {
               <a
                 key={item.id}
                 href={item.href}
-                className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-navy ${
+                className={`rounded-lg border px-3 py-1.5 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#172033] ${
                   isActive
-                    ? 'bg-teal-soft text-teal font-semibold'
-                    : 'text-ink-muted hover:bg-stone hover:text-charcoal'
+                    ? 'border-[#8B5E3C] bg-[#DFC3A0] text-[#172033] shadow-sm'
+                    : 'border-transparent text-[#172033] hover:border-[#CBB8A0] hover:bg-[#FAF4E8]'
                 }`}
               >
                 {item.label}
@@ -100,24 +100,24 @@ export function Navbar() {
           <a
             href={PERSONAL_INFO.resumePath}
             download={PERSONAL_INFO.resumeFileName}
-            className="hidden items-center gap-2 rounded-lg border border-navy bg-navy px-3.5 py-2 text-xs font-medium text-white shadow-sm transition-colors hover:border-teal hover:bg-teal focus:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 sm:inline-flex"
+            className="hidden items-center gap-2 rounded-lg border-[1.5px] border-[#8B5E3C] bg-[#E8C59E] px-3.5 py-2 text-xs font-semibold text-[#172033] shadow-sm transition-all duration-150 hover:border-[#6B4427] hover:bg-[#DDB282] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#172033] focus-visible:ring-offset-2 active:scale-[0.98] sm:inline-flex"
           >
-            <Download className="h-3.5 w-3.5" aria-hidden="true" />
+            <Download className="h-3.5 w-3.5 text-[#172033]" aria-hidden="true" />
             <span>Download Resume</span>
           </a>
 
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex items-center justify-center rounded-md border border-hairline bg-surface p-2 text-ink hover:bg-stone focus:outline-none focus-visible:ring-2 focus-visible:ring-accent lg:hidden"
+            className="inline-flex items-center justify-center rounded-lg border-[1.5px] border-[#6E5843] bg-[#FFF9F0] p-2 text-[#172033] shadow-sm transition-colors hover:bg-[#EFE2D0] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#172033] lg:hidden"
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-menu"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
           >
             {mobileOpen ? (
-              <X className="h-5 w-5" aria-hidden="true" />
+              <X className="h-5 w-5 text-[#172033]" aria-hidden="true" />
             ) : (
-              <Menu className="h-5 w-5" aria-hidden="true" />
+              <Menu className="h-5 w-5 text-[#172033]" aria-hidden="true" />
             )}
           </button>
         </div>
@@ -126,7 +126,7 @@ export function Navbar() {
       {mobileOpen && (
         <div
           id="mobile-nav-menu"
-          className="border-t border-hairline bg-paper px-4 pb-5 pt-3 lg:hidden"
+          className="border-t border-brown-border bg-cream px-4 pb-5 pt-3 lg:hidden"
         >
           <nav className="flex flex-col space-y-1" aria-label="Mobile navigation">
             {NAV_LINKS.map((item) => {
@@ -136,10 +136,10 @@ export function Navbar() {
                   key={item.id}
                   href={item.href}
                   onClick={handleNavClick}
-                  className={`rounded-md px-3 py-2.5 text-sm font-medium transition-colors ${
+                  className={`rounded-lg border px-3 py-2.5 text-sm font-semibold transition-colors ${
                     isActive
-                      ? 'bg-teal-soft text-teal font-semibold'
-                      : 'text-ink-muted hover:bg-stone hover:text-charcoal'
+                      ? 'border-[#8B5E3C] bg-[#DFC3A0] text-[#172033]'
+                      : 'border-transparent text-[#172033] hover:border-[#CBB8A0] hover:bg-[#EFE2D0]'
                   }`}
                 >
                   {item.label}
@@ -152,9 +152,9 @@ export function Navbar() {
               href={PERSONAL_INFO.resumePath}
               download={PERSONAL_INFO.resumeFileName}
               onClick={handleNavClick}
-              className="flex w-full items-center justify-center gap-2 rounded-md bg-ink px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent"
+              className="flex w-full items-center justify-center gap-2 rounded-lg border-[1.5px] border-[#8B5E3C] bg-[#E8C59E] px-4 py-2.5 text-sm font-semibold text-[#172033] shadow-sm transition-colors hover:bg-[#DDB282]"
             >
-              <Download className="h-4 w-4" aria-hidden="true" />
+              <Download className="h-4 w-4 text-[#172033]" aria-hidden="true" />
               <span>Download Resume (PDF)</span>
             </a>
           </div>
