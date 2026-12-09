@@ -104,39 +104,40 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="bg-surface py-20 lg:py-24">
+    <section id="contact" className="bg-stone/70 py-14 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           index="07"
           eyebrow="Contact"
           title="Let's Build Something Together."
           description="I'm currently looking for opportunities where I can apply my Java development skills, learn from experienced engineers, and contribute to meaningful software projects."
+          tone="navy"
         />
 
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Direct Contact Details */}
           <Reveal className="lg:col-span-5">
-            <div className="space-y-6">
-              <div className="rounded-xl border border-hairline bg-paper p-6">
-                <div className="font-mono text-xs font-medium uppercase tracking-wider text-ink-subtle">
+            <div className="space-y-5">
+              <div className="rounded-2xl border border-hairline bg-surface p-6 shadow-card">
+                <div className="font-mono text-xs font-semibold uppercase tracking-wider text-teal">
                   Direct Email
                 </div>
                 <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
                   <a
                     href={`mailto:${PERSONAL_INFO.email}`}
-                    className="inline-flex items-center gap-2 break-all text-sm font-semibold text-ink hover:text-accent sm:text-base"
+                    className="inline-flex items-center gap-2 break-all text-sm font-semibold text-charcoal hover:text-navy sm:text-base"
                   >
-                    <Mail className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                    <Mail className="h-4 w-4 shrink-0 text-navy" aria-hidden="true" />
                     <span>{PERSONAL_INFO.email}</span>
                   </a>
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-hairline bg-surface px-2.5 py-1 font-mono text-xs text-ink-muted transition-colors hover:border-ink/30 hover:text-ink"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-paper px-2.5 py-1 font-mono text-xs text-ink-muted transition-colors hover:border-teal/40 hover:text-teal"
                   >
                     {copiedEmail ? (
                       <>
-                        <Check className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
+                        <Check className="h-3.5 w-3.5 text-teal" aria-hidden="true" />
                         <span>Copied</span>
                       </>
                     ) : (
@@ -149,13 +150,13 @@ export function Contact() {
                 </div>
 
                 <div className="mt-4 flex items-center gap-2 border-t border-hairline pt-4 text-xs text-ink-subtle">
-                  <MapPin className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                  <MapPin className="h-3.5 w-3.5 text-terracotta" aria-hidden="true" />
                   <span>{PERSONAL_INFO.location}</span>
                 </div>
               </div>
 
-              <div className="rounded-xl border border-hairline bg-paper p-6">
-                <div className="font-mono text-xs font-medium uppercase tracking-wider text-ink-subtle">
+              <div className="rounded-2xl border border-hairline bg-surface p-6 shadow-card">
+                <div className="font-mono text-xs font-semibold uppercase tracking-wider text-navy">
                   Connect Online
                 </div>
                 <div className="mt-4 space-y-2.5">
@@ -163,10 +164,10 @@ export function Contact() {
                     href={PERSONAL_INFO.linkedinUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between rounded-lg border border-hairline bg-surface px-4 py-3 text-sm font-medium text-ink transition-colors hover:border-accent/50 hover:text-accent"
+                    className="flex items-center justify-between rounded-xl border border-hairline bg-paper px-4 py-3 text-sm font-medium text-charcoal transition-colors hover:border-navy/40 hover:bg-navy-soft hover:text-navy"
                   >
                     <span className="inline-flex items-center gap-2.5">
-                      <LinkedInIcon className="h-4 w-4 text-accent" />
+                      <LinkedInIcon className="h-4 w-4 text-navy" />
                       <span>LinkedIn</span>
                     </span>
                     <ExternalLink className="h-3.5 w-3.5 text-ink-subtle" aria-hidden="true" />
@@ -176,7 +177,7 @@ export function Contact() {
                     href={PERSONAL_INFO.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between rounded-lg border border-hairline bg-surface px-4 py-3 text-sm font-medium text-ink transition-colors hover:border-ink/40"
+                    className="flex items-center justify-between rounded-xl border border-hairline bg-paper px-4 py-3 text-sm font-medium text-charcoal transition-colors hover:border-teal/40 hover:bg-teal-soft hover:text-teal"
                   >
                     <span className="inline-flex items-center gap-2.5">
                       <GitHubIcon className="h-4 w-4" />
@@ -189,10 +190,10 @@ export function Contact() {
                     href={PERSONAL_INFO.leetcodeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between rounded-lg border border-hairline bg-surface px-4 py-3 text-sm font-medium text-ink transition-colors hover:border-amber-600/50 hover:text-amber-700"
+                    className="flex items-center justify-between rounded-xl border border-hairline bg-paper px-4 py-3 text-sm font-medium text-charcoal transition-colors hover:border-terracotta/40 hover:bg-terracotta-soft hover:text-terracotta"
                   >
                     <span className="inline-flex items-center gap-2.5">
-                      <LeetCodeIcon className="h-4 w-4 text-amber-600" />
+                      <LeetCodeIcon className="h-4 w-4 text-terracotta" />
                       <span>LeetCode</span>
                     </span>
                     <ExternalLink className="h-3.5 w-3.5 text-ink-subtle" aria-hidden="true" />
@@ -207,7 +208,7 @@ export function Contact() {
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="rounded-2xl border border-hairline bg-paper p-6 shadow-card sm:p-8"
+              className="rounded-2xl border border-hairline bg-surface p-6 shadow-card sm:p-7"
             >
               <div className="mb-6 flex items-center justify-between border-b border-hairline pb-4">
                 <div>
@@ -359,7 +360,7 @@ export function Contact() {
               <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 rounded-md bg-ink px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+                  className="inline-flex items-center gap-2 rounded-lg bg-navy px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-teal focus:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2"
                 >
                   <Send className="h-4 w-4" aria-hidden="true" />
                   <span>Prepare Email</span>
@@ -372,9 +373,9 @@ export function Contact() {
               {preparedMailto && (
                 <div
                   role="status"
-                  className="mt-5 rounded-xl border border-accent-border bg-accent-soft p-4"
+                  className="mt-5 rounded-xl border border-teal-border bg-teal-soft p-4"
                 >
-                  <p className="text-xs font-medium leading-relaxed text-ink sm:text-sm">
+                  <p className="text-xs font-medium leading-relaxed text-charcoal sm:text-sm">
                     Your inquiry is validated and ready. Because this static portfolio has no
                     backend mail server attached, send it via your default email client or copy the
                     message below:
@@ -382,7 +383,7 @@ export function Contact() {
                   <div className="mt-3 flex flex-wrap gap-2.5">
                     <a
                       href={preparedMailto}
-                      className="inline-flex items-center gap-2 rounded-md bg-accent px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-accent-hover"
+                      className="inline-flex items-center gap-2 rounded-lg bg-terracotta px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-terracotta-dark"
                     >
                       <Mail className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Open in Email Client</span>
@@ -390,11 +391,11 @@ export function Contact() {
                     <button
                       type="button"
                       onClick={handleCopyPreparedMessage}
-                      className="inline-flex items-center gap-2 rounded-md border border-hairline bg-surface px-3.5 py-2 text-xs font-medium text-ink transition-colors hover:bg-stone"
+                      className="inline-flex items-center gap-2 rounded-lg border border-hairline bg-surface px-3.5 py-2 text-xs font-medium text-charcoal transition-colors hover:bg-stone"
                     >
                       {copiedMessage ? (
                         <>
-                          <Check className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
+                          <Check className="h-3.5 w-3.5 text-teal" aria-hidden="true" />
                           <span>Message Copied</span>
                         </>
                       ) : (

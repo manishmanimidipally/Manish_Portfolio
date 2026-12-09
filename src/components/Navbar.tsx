@@ -58,21 +58,21 @@ export function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-40 border-b transition-colors duration-200 ${
+      className={`sticky top-0 z-40 border-b transition-all duration-200 ${
         scrolled
-          ? 'border-hairline bg-paper/95 backdrop-blur-sm'
-          : 'border-hairline/70 bg-paper/90 backdrop-blur-sm'
+          ? 'border-hairline bg-paper/95 shadow-sm backdrop-blur-md'
+          : 'border-hairline/70 bg-paper/85 backdrop-blur-sm'
       }`}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <a
           href="#home"
-          className="group flex items-center gap-2.5 text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+          className="group flex items-center gap-2.5 text-charcoal focus:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-md border border-ink/15 bg-surface font-mono text-xs font-semibold text-ink transition-colors group-hover:border-accent group-hover:text-accent">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-navy/20 bg-navy font-mono text-xs font-semibold text-white shadow-sm transition-colors group-hover:bg-teal">
             MM
           </span>
-          <span className="font-display text-sm font-bold tracking-tight text-ink sm:text-base">
+          <span className="font-display text-sm font-bold tracking-tight text-charcoal sm:text-base">
             Mamidipally Manish
           </span>
         </a>
@@ -84,10 +84,10 @@ export function Navbar() {
               <a
                 key={item.id}
                 href={item.href}
-                className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-navy ${
                   isActive
-                    ? 'bg-accent-soft text-accent'
-                    : 'text-ink-muted hover:bg-stone/70 hover:text-ink'
+                    ? 'bg-teal-soft text-teal font-semibold'
+                    : 'text-ink-muted hover:bg-stone hover:text-charcoal'
                 }`}
               >
                 {item.label}
@@ -100,7 +100,7 @@ export function Navbar() {
           <a
             href={PERSONAL_INFO.resumePath}
             download={PERSONAL_INFO.resumeFileName}
-            className="hidden items-center gap-2 rounded-md border border-ink bg-ink px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-accent hover:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 sm:inline-flex"
+            className="hidden items-center gap-2 rounded-lg border border-navy bg-navy px-3.5 py-2 text-xs font-medium text-white shadow-sm transition-colors hover:border-teal hover:bg-teal focus:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 sm:inline-flex"
           >
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Download Resume</span>
@@ -138,8 +138,8 @@ export function Navbar() {
                   onClick={handleNavClick}
                   className={`rounded-md px-3 py-2.5 text-sm font-medium transition-colors ${
                     isActive
-                      ? 'bg-accent-soft text-accent'
-                      : 'text-ink-muted hover:bg-stone hover:text-ink'
+                      ? 'bg-teal-soft text-teal font-semibold'
+                      : 'text-ink-muted hover:bg-stone hover:text-charcoal'
                   }`}
                 >
                   {item.label}

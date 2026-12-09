@@ -43,7 +43,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
         {/* Sticky Header */}
         <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-hairline bg-surface/95 px-6 py-5 backdrop-blur-sm">
           <div>
-            <div className="flex items-center gap-2.5 font-mono text-xs text-accent">
+            <div className="flex items-center gap-2.5 font-mono text-xs font-semibold text-teal">
               <span>PROJECT {project.index}</span>
               <span>·</span>
               <span>{project.year}</span>
@@ -52,7 +52,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             </div>
             <h3
               id="project-modal-title"
-              className="mt-1 font-display text-2xl font-bold text-ink"
+              className="mt-1 font-display text-2xl font-bold text-charcoal"
             >
               {project.title}
             </h3>
@@ -62,7 +62,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg border border-hairline bg-paper p-2 text-ink-muted transition-colors hover:bg-stone hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="rounded-lg border border-hairline bg-paper p-2 text-ink-muted transition-colors hover:bg-stone hover:text-charcoal focus:outline-none focus-visible:ring-2 focus-visible:ring-navy"
             aria-label="Close project details modal"
           >
             <X className="h-5 w-5" aria-hidden="true" />
@@ -70,15 +70,25 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
         </div>
 
         {/* Body */}
-        <div className="space-y-7 px-6 py-6">
+        <div className="space-y-6 px-6 py-6">
+          <div className="overflow-hidden rounded-xl border border-hairline bg-paper shadow-card">
+            <div className="aspect-video w-full overflow-hidden bg-stone">
+              <img
+                src={project.posterImage}
+                alt={project.posterAlt}
+                className="h-full w-full object-cover"
+              />
+            </div>
+          </div>
+
           {project.achievement && (
-            <div className="flex items-start gap-3 rounded-xl border border-accent-border bg-accent-soft p-4">
-              <Award className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
+            <div className="flex items-start gap-3 rounded-xl border border-lavender-border bg-lavender-soft p-4">
+              <Award className="mt-0.5 h-5 w-5 shrink-0 text-lavender" aria-hidden="true" />
               <div>
-                <div className="font-mono text-xs font-semibold uppercase tracking-wider text-accent">
+                <div className="font-mono text-xs font-semibold uppercase tracking-wider text-lavender">
                   Conference Recognition
                 </div>
-                <p className="mt-0.5 text-sm font-medium text-ink">{project.achievement}</p>
+                <p className="mt-0.5 text-sm font-medium text-charcoal">{project.achievement}</p>
               </div>
             </div>
           )}
@@ -126,10 +136,10 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                       className="flex flex-col gap-1 px-4 py-2.5 text-xs sm:flex-row sm:items-center sm:justify-between"
                     >
                       <div className="flex items-center gap-2.5 font-mono">
-                        <span className="rounded bg-accent-soft px-2 py-0.5 font-semibold text-accent">
+                        <span className="rounded bg-teal-soft px-2 py-0.5 font-semibold text-teal">
                           {ep.method}
                         </span>
-                        <span className="text-ink">{ep.path}</span>
+                        <span className="text-charcoal">{ep.path}</span>
                       </div>
                       <span className="text-ink-subtle">{ep.summary}</span>
                     </li>
@@ -148,7 +158,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 {project.keyFeatures.map((feature) => (
                   <li key={feature} className="flex items-start gap-2 text-sm text-ink-muted">
                     <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-accent"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-teal"
                       aria-hidden="true"
                     />
                     <span>{feature}</span>
@@ -196,12 +206,36 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-md bg-ink px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent"
+              className="inline-flex items-center gap-2 rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-navy-dark"
             >
               <GitHubIcon className="h-4 w-4" />
               <span>View Repository on GitHub</span>
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
+
+            {project.liveDemoUrl && (
+              <a
+                href={project.liveDemoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg bg-terracotta px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-terracotta-dark"
+              >
+                <span>Live Demo</span>
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            )}
+
+            {project.apiDocsUrl && (
+              <a
+                href={project.apiDocsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-teal-border bg-teal-soft px-3.5 py-2 text-xs font-medium text-teal transition-colors hover:bg-teal hover:text-white"
+              >
+                <span>Swagger API Docs</span>
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            )}
 
             {project.secondaryGithubUrl && (
               <a

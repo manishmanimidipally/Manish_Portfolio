@@ -1,4 +1,8 @@
-export type ArchitectureDiagramType = 'hotel-api' | 'event-jdbc' | 'breast-cancer-ml';
+export type ArchitectureDiagramType =
+  | 'train-fullstack'
+  | 'hotel-api'
+  | 'event-jdbc'
+  | 'breast-cancer-ml';
 
 export interface ProjectEndpoint {
   method: 'GET' | 'POST' | 'PUT' | 'DELETE';
@@ -28,6 +32,9 @@ export interface FeaturedProject {
     url: string;
   };
   liveDemoUrl?: string;
+  apiDocsUrl?: string;
+  posterImage: string;
+  posterAlt: string;
   achievement?: string;
   architectureType: ArchitectureDiagramType;
   architectureSummary: string[];

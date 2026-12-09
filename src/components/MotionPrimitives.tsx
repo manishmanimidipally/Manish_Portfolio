@@ -27,27 +27,47 @@ export function Reveal({ children, className = '', delay = 0 }: RevealProps) {
   );
 }
 
+type SectionTone = 'navy' | 'teal' | 'terracotta' | 'lavender';
+
+const TONE_CLASSES: Record<SectionTone, { text: string; bar: string }> = {
+  navy: { text: 'text-navy', bar: 'bg-navy/40' },
+  teal: { text: 'text-teal', bar: 'bg-teal/40' },
+  terracotta: { text: 'text-terracotta', bar: 'bg-terracotta/40' },
+  lavender: { text: 'text-lavender', bar: 'bg-lavender/40' },
+};
+
 interface SectionHeaderProps {
   index: string;
   eyebrow: string;
   title: string;
   description?: string;
+  tone?: SectionTone;
 }
 
-export function SectionHeader({ index, eyebrow, title, description }: SectionHeaderProps) {
+export function SectionHeader({
+  index,
+  eyebrow,
+  title,
+  description,
+  tone = 'navy',
+}: SectionHeaderProps) {
+  const palette = TONE_CLASSES[tone];
+
   return (
-    <div className="mb-12 border-b border-hairline pb-6">
-      <div className="mb-3 flex items-center gap-3 font-mono text-xs font-medium uppercase tracking-widest text-accent">
+    <div className="mb-8 border-b border-hairline pb-5 sm:mb-9">
+      <div
+        className={`mb-2.5 flex items-center gap-3 font-mono text-xs font-semibold uppercase tracking-widest ${palette.text}`}
+      >
         <span>{index}</span>
-        <span className="h-px w-6 bg-accent/40" aria-hidden="true" />
+        <span className={`h-px w-7 ${palette.bar}`} aria-hidden="true" />
         <span>{eyebrow}</span>
       </div>
-      <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-        <h2 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+      <div className="flex flex-col gap-2.5 md:flex-row md:items-end md:justify-between md:gap-8">
+        <h2 className="font-display text-2xl font-bold tracking-tight text-charcoal sm:text-3xl lg:text-[2.15rem]">
           {title}
         </h2>
         {description && (
-          <p className="max-w-xl text-sm leading-relaxed text-ink-subtle sm:text-base">
+          <p className="max-w-xl text-sm leading-relaxed text-ink-muted sm:text-[0.95rem]">
             {description}
           </p>
         )}

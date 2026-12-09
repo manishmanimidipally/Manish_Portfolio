@@ -1,3 +1,7 @@
+import breastCancerPoster from '../assets/posters/breast-cancer-ml-poster.jpg';
+import eventBookingPoster from '../assets/posters/event-booking-poster.jpg';
+import hotelBookingPoster from '../assets/posters/hotel-booking-poster.jpg';
+import trainReservationPoster from '../assets/posters/train-reservation-poster.jpg';
 import {
   CertificationItem,
   EducationItem,
@@ -66,8 +70,17 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     id: 'backend',
     title: 'Backend Technologies',
-    description: 'Building layered, maintainable REST services and ORM-backed persistence.',
-    items: ['Spring Boot', 'Spring', 'Hibernate', 'Spring Data JPA', 'REST APIs'],
+    description: 'Building layered, secure REST services and ORM-backed persistence.',
+    items: [
+      'Spring Boot',
+      'Spring',
+      'Spring Security',
+      'JWT',
+      'Hibernate',
+      'Spring Data JPA',
+      'REST APIs',
+      'Swagger / OpenAPI',
+    ],
   },
   {
     id: 'database',
@@ -78,8 +91,8 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     id: 'frontend',
     title: 'Frontend',
-    description: 'Clean, responsive interfaces for full-stack academic and web projects.',
-    items: ['HTML', 'CSS', 'Bootstrap'],
+    description: 'Clean, responsive interfaces for full-stack web applications.',
+    items: ['React', 'JavaScript', 'HTML', 'CSS', 'Tailwind CSS', 'Bootstrap'],
   },
   {
     id: 'tools',
@@ -97,8 +110,90 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
 
 export const FEATURED_PROJECTS: FeaturedProject[] = [
   {
-    id: 'hotel-booking-system',
+    id: 'train-reservation-system',
     index: '01',
+    title: 'RailConnect (RailNova) — Train Reservation System',
+    subtitle: 'Full-Stack Web App · Spring Boot 3.2, JWT, MySQL 8 & React 18',
+    year: '2026',
+    category: 'Full-Stack Java & React',
+    shortDescription:
+      'A full-stack train reservation platform featuring corridor stop-sequence search, pessimistic seat locking, JWT role-based authentication, simulated checkout, PNR lookup, FIFO waitlist promotion, PDF e-tickets, and an admin console.',
+    detailedOverview:
+      'Built a full-stack train reservation system combining a Java 21 / Spring Boot 3.2 REST backend (9 controllers, 16 services, 16 JPA entities over MySQL 8.0) with a React 18 + Vite frontend deployed on AWS Amplify. Enforces stateless JWT authentication via Spring Security, prevents double-booking using JPA PESSIMISTIC_WRITE locks with 10-minute checkout seat holds, supports 90% refund cancellations with automated FIFO waitlist promotion, generates downloadable PDF e-tickets, and documents all endpoints via OpenAPI / Swagger UI.',
+    techStack: [
+      'Java 21',
+      'Spring Boot 3.2',
+      'Spring Security & JWT',
+      'Spring Data JPA',
+      'MySQL 8',
+      'React 18',
+      'OpenAPI / Swagger',
+    ],
+    keyFeatures: [
+      'Corridor train search verifying origin-to-destination stop sequences across a 14-day rolling schedule',
+      'Interactive coach & berth map (1A, 2A, 3A, SL, CC, EC) with AVAILABLE, HELD, and BOOKED states',
+      'Concurrency-safe reservations via JPA PESSIMISTIC_WRITE locks with 10-minute seat holds',
+      'Simulated checkout payment flow, 10-character PNR generation, and public PNR lookup',
+      'Cancellation with 90% simulated refund, FIFO waitlist auto-promotion, and PDF e-ticket export',
+      'Role-based Admin Dashboard (ROLE_ADMIN) for trains, stations, routes, schedules, coaches, and seats',
+    ],
+    githubUrl: 'https://github.com/manishmanimidipally/Train_Reservation_System',
+    liveDemoUrl: 'https://main.d186qjgtzuwasg.amplifyapp.com/',
+    apiDocsUrl: 'https://railnova-api.duckdns.org/swagger-ui/index.html',
+    posterImage: trainReservationPoster,
+    posterAlt:
+      'RailConnect Train Reservation System editorial poster showing high-speed rail corridor, seat grid, and Spring Boot JWT React MySQL stack',
+    architectureType: 'train-fullstack',
+    architectureSummary: [
+      'React 18 + Vite frontend (AWS Amplify) connects to Spring Boot REST APIs via Axios JWT interceptors',
+      'Spring Security + JWT filter secures passenger and ROLE_ADMIN endpoints across 9 controllers',
+      '16 Services coordinate PESSIMISTIC_WRITE seat locks, rolling schedules, and FIFO waitlist promotion',
+      'Spring Data JPA & Hibernate persist 16 MySQL 8 entities with @RestControllerAdvice error handling',
+    ],
+    packageStructure: [
+      'com.railconnect.controller (9 controllers: Auth, Train, Search, Station, Booking, Payment, Pnr, User, Admin)',
+      'com.railconnect.service & service.impl (16 services: BookingService, SeatService, WaitingListService, PnrService, ...)',
+      'com.railconnect.entity & repository (16 JPA entities + PESSIMISTIC_WRITE locking repositories)',
+      'com.railconnect.security, config & exception (JWT filter, SecurityConfig, OpenApiConfig, GlobalExceptionHandler)',
+      'frontend/src (13 passenger pages, 6 admin panels, Axios clients, PDF ticket generator) & database/schema.sql',
+    ],
+    endpoints: [
+      { method: 'POST', path: '/api/auth/login', summary: 'Authenticate user and issue JWT token' },
+      {
+        method: 'GET',
+        path: '/api/trains/search/detailed',
+        summary: 'Search corridor trains and fares between stations',
+      },
+      {
+        method: 'GET',
+        path: '/api/trains/{trainId}/availability',
+        summary: 'Fetch coach and seat availability map',
+      },
+      {
+        method: 'POST',
+        path: '/api/bookings',
+        summary: 'Create booking with pessimistic seat lock',
+      },
+      {
+        method: 'POST',
+        path: '/api/payments/demo',
+        summary: 'Process simulated payment and confirm PNR',
+      },
+      {
+        method: 'GET',
+        path: '/api/pnr/{pnrNumber}',
+        summary: 'Look up public PNR reservation status',
+      },
+      {
+        method: 'POST',
+        path: '/api/bookings/{id}/cancel',
+        summary: 'Cancel booking and trigger FIFO waitlist promotion',
+      },
+    ],
+  },
+  {
+    id: 'hotel-booking-system',
+    index: '02',
     title: 'Hotel Booking System',
     subtitle: 'REST API · 4-Layer Spring Boot Backend',
     year: '2026',
@@ -123,6 +218,9 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       label: 'Full-Stack Hackathon Edition (Spring Security + React)',
       url: 'https://github.com/manishmanimidipally/HotelBookingSystem',
     },
+    posterImage: hotelBookingPoster,
+    posterAlt:
+      'Hotel Booking System editorial poster showing architectural hotel illustration, keycard, check-in timeline, and Java Spring Boot Hibernate MySQL stack',
     architectureType: 'hotel-api',
     architectureSummary: [
       'Controller Layer exposes REST resources under /api/v1/rooms and /api/v1/bookings',
@@ -152,7 +250,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
   },
   {
     id: 'event-management-ticket-booking',
-    index: '02',
+    index: '03',
     title: 'Event Management and Ticket Booking System',
     subtitle: 'Core Java · JDBC & DAO Layered Application',
     year: '2026',
@@ -172,6 +270,9 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       'Strict DAO, DAOImpl, and Service-layer separation with custom exceptions',
     ],
     githubUrl: 'https://github.com/manishmanimidipally/EventManagement_And_TicketBookingSystem',
+    posterImage: eventBookingPoster,
+    posterAlt:
+      'Event Management and Ticket Booking System editorial poster showing venue seating layout, ticket stub, relational database nodes, and Core Java JDBC DAO MySQL stack',
     architectureType: 'event-jdbc',
     architectureSummary: [
       'Model Package defines 6 domain entities: User, Admin, Event, Seat, Booking, Payment',
@@ -189,7 +290,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
   },
   {
     id: 'breast-cancer-prediction-ml',
-    index: '03',
+    index: '04',
     title: 'Breast Cancer Prediction Using Machine Learning',
     subtitle: '3-Level Hierarchical Stacking Ensemble · PCCDA 2026 Paper',
     year: '2025–2026',
@@ -209,6 +310,9 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     ],
     githubUrl:
       'https://github.com/manishmanimidipally/Breast-Cancer-Prediction-Using-Machine-Learning',
+    posterImage: breastCancerPoster,
+    posterAlt:
+      'Breast Cancer Prediction Using Machine Learning research poster showing hierarchical stacking diagram, ROC-AUC curve, and PCCDA 2026 metrics',
     achievement:
       'Co-authored and presented at PCCDA 2026, Sejong University, South Korea (June 2026).',
     architectureType: 'breast-cancer-ml',
@@ -339,11 +443,44 @@ export const CERTIFICATIONS_AND_ACHIEVEMENTS: CertificationItem[] = [
 
 // Fallback verified repository snapshot in case GitHub public API is rate-limited or offline
 export const FALLBACK_GITHUB_PROFILE = {
-  public_repos: 28,
+  public_repos: 30,
   followers: 2,
 };
 
 export const SELECTED_REPOS_FALLBACK: GitHubRepoSummary[] = [
+  {
+    name: 'Train_Reservation_System',
+    description:
+      'Full-stack train reservation platform (RailConnect / RailNova) built with Java 21, Spring Boot 3.2, JWT, MySQL 8, and React 18 with pessimistic seat locking and live AWS Amplify demo.',
+    language: 'Java',
+    html_url: 'https://github.com/manishmanimidipally/Train_Reservation_System',
+    homepage: 'https://main.d186qjgtzuwasg.amplifyapp.com/',
+    stargazers_count: 0,
+    forks_count: 0,
+    updated_at: '2026-12-09T04:00:00Z',
+  },
+  {
+    name: 'Interview-Preparation_Application',
+    description:
+      'InterviewPilot AI — company-specific interview preparation platform in React 18, Vite, Tailwind CSS, and Recharts with coding runner and mock interviews.',
+    language: 'JavaScript',
+    html_url: 'https://github.com/manishmanimidipally/Interview-Preparation_Application',
+    homepage: 'https://interview-preparation-topaz-psi.vercel.app/',
+    stargazers_count: 0,
+    forks_count: 0,
+    updated_at: '2026-11-15T00:00:00Z',
+  },
+  {
+    name: 'Manish_Portfolio',
+    description:
+      'Developer portfolio built with React 18, TypeScript, Tailwind CSS, and Framer Motion showcasing backend, full-stack, and ML engineering work.',
+    language: 'TypeScript',
+    html_url: 'https://github.com/manishmanimidipally/Manish_Portfolio',
+    homepage: 'https://manish-portfolio-sigma-nine.vercel.app/',
+    stargazers_count: 0,
+    forks_count: 0,
+    updated_at: '2026-12-08T00:00:00Z',
+  },
   {
     name: 'Hostel_Booking_System',
     description:
