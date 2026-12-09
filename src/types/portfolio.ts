@@ -53,10 +53,11 @@ export interface SkillCategory {
 export interface ExperienceItem {
   role: string;
   company: string;
-  location: string;
+  location?: string;
   duration: string;
+  badgeLabel?: string;
   highlights: string[];
-  miniProjects: {
+  miniProjects?: {
     title: string;
     category: string;
     detail: string;

@@ -87,7 +87,7 @@ export function AchievementsAndProfiles() {
   return (
     <section
       id="achievements"
-      className="scroll-mt-16 border-b border-hairline bg-cream py-14 sm:py-16 lg:py-20"
+      className="border-b border-hairline bg-paper py-20 lg:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
@@ -95,38 +95,37 @@ export function AchievementsAndProfiles() {
           eyebrow="Achievements & Profiles"
           title="Research, Certifications & Open Source"
           description="International conference research presentation, verified technical training, and public coding profiles."
-          tone="espresso"
         />
 
         {/* Dedicated International Research Highlight */}
         {conferenceAchievement && (
-          <Reveal className="mb-8">
-            <div className="overflow-hidden rounded-2xl border border-brown-border bg-card shadow-card">
-              <div className="grid gap-6 p-6 sm:p-7 lg:grid-cols-12 lg:items-center">
+          <Reveal className="mb-10">
+            <div className="overflow-hidden rounded-2xl border border-accent-border bg-surface shadow-card">
+              <div className="grid gap-6 p-6 sm:p-8 lg:grid-cols-12 lg:items-center">
                 <div className="lg:col-span-8">
-                  <div className="inline-flex items-center gap-2 rounded-full border border-brown-border bg-brown-soft px-3 py-1 font-mono text-xs font-semibold text-brown-dark">
+                  <div className="inline-flex items-center gap-2 rounded-full border border-accent-border bg-accent-soft px-3 py-1 font-mono text-xs font-medium text-accent">
                     <Globe className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>International Research Presentation</span>
                   </div>
-                  <h3 className="mt-3 font-display text-2xl font-bold text-espresso">
+                  <h3 className="mt-3 font-display text-2xl font-bold text-ink">
                     {conferenceAchievement.title}
                   </h3>
-                  <p className="mt-1 font-mono text-xs text-espresso-subtle">
+                  <p className="mt-1 font-mono text-xs text-ink-subtle">
                     {conferenceAchievement.issuer} · {conferenceAchievement.date}
                   </p>
-                  <p className="mt-3 text-sm leading-relaxed text-espresso-muted sm:text-[0.95rem]">
+                  <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
                     {conferenceAchievement.detail}
                   </p>
                 </div>
 
-                <div className="flex flex-col gap-3 rounded-xl border border-brown-border bg-sand p-5 shadow-sm lg:col-span-4">
+                <div className="flex flex-col gap-3 rounded-xl border border-hairline bg-paper p-5 lg:col-span-4">
                   <div className="flex items-center gap-2.5">
-                    <Award className="h-5 w-5 text-brown-dark" aria-hidden="true" />
-                    <span className="font-display text-sm font-bold text-espresso">
+                    <Award className="h-5 w-5 text-accent" aria-hidden="true" />
+                    <span className="font-display text-sm font-bold text-ink">
                       PCCDA 2026 · South Korea
                     </span>
                   </div>
-                  <p className="text-xs leading-relaxed text-espresso-muted">
+                  <p className="text-xs leading-relaxed text-ink-subtle">
                     Host Institution: Sejong University, Seoul, South Korea. Research team CSM-D-03,
                     CMR College of Engineering &amp; Technology.
                   </p>
@@ -134,10 +133,10 @@ export function AchievementsAndProfiles() {
                     href="https://github.com/manishmanimidipally/Breast-Cancer-Prediction-Using-Machine-Learning"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex w-fit items-center gap-1.5 rounded-lg border-[1.5px] border-[#8B5E3C] bg-[#E8C59E] px-3.5 py-2 font-mono text-xs font-semibold text-[#172033] shadow-sm transition-colors hover:border-[#6B4427] hover:bg-[#DDB282]"
+                    className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-accent hover:underline"
                   >
                     <span>Explore Research Repository</span>
-                    <ExternalLink className="h-3.5 w-3.5 text-[#172033]" aria-hidden="true" />
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
                 </div>
               </div>
@@ -146,26 +145,22 @@ export function AchievementsAndProfiles() {
         )}
 
         {/* Certifications Grid */}
-        <div className="mb-10 grid gap-4 sm:grid-cols-2">
+        <div className="mb-14 grid gap-4 sm:grid-cols-2">
           {otherCertifications.map((cert, idx) => (
             <Reveal key={cert.title} delay={idx * 0.04}>
-              <div className="flex h-full flex-col justify-between rounded-2xl border border-brown-border bg-card p-5 shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:border-brown hover:shadow-elevated">
+              <div className="flex h-full flex-col justify-between rounded-xl border border-hairline bg-surface p-5 shadow-card">
                 <div>
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-2">
-                      <FileCheck2 className="h-4 w-4 shrink-0 text-sage-dark" aria-hidden="true" />
-                      <h3 className="font-display text-base font-bold text-espresso">
-                        {cert.title}
-                      </h3>
+                      <FileCheck2 className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                      <h3 className="font-display text-base font-bold text-ink">{cert.title}</h3>
                     </div>
-                    <span className="shrink-0 rounded border border-brown-border bg-sand px-2 py-0.5 font-mono text-[11px] font-medium text-espresso">
+                    <span className="shrink-0 rounded border border-hairline bg-paper px-2 py-0.5 font-mono text-[11px] text-ink-subtle">
                       {cert.date}
                     </span>
                   </div>
-                  <p className="mt-1 font-mono text-xs text-espresso-subtle">{cert.issuer}</p>
-                  <p className="mt-2.5 text-sm leading-relaxed text-espresso-muted">
-                    {cert.detail}
-                  </p>
+                  <p className="mt-1 font-mono text-xs text-ink-subtle">{cert.issuer}</p>
+                  <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">{cert.detail}</p>
                 </div>
               </div>
             </Reveal>
@@ -174,17 +169,17 @@ export function AchievementsAndProfiles() {
 
         {/* Coding Profiles & GitHub Repositories */}
         <Reveal>
-          <div className="rounded-2xl border border-brown-border bg-card p-6 shadow-card sm:p-7">
-            <div className="flex flex-col gap-4 border-b border-hairline pb-5 sm:flex-row sm:items-end sm:justify-between">
+          <div className="rounded-2xl border border-hairline bg-surface p-6 shadow-card sm:p-8">
+            <div className="flex flex-col gap-4 border-b border-hairline pb-6 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-brown">
-                  <Terminal className="h-3.5 w-3.5 text-sage-dark" aria-hidden="true" />
+                <div className="flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-wider text-accent">
+                  <Terminal className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>GitHub &amp; Coding Profiles</span>
                 </div>
-                <h3 className="mt-1.5 font-display text-2xl font-bold text-espresso">
+                <h3 className="mt-1.5 font-display text-2xl font-bold text-ink">
                   Repositories &amp; Problem Solving
                 </h3>
-                <p className="mt-1 text-sm text-espresso-subtle">
+                <p className="mt-1 text-sm text-ink-subtle">
                   {publicRepoCount} public repositories on GitHub · 70+ DSA problems solved on
                   LeetCode in Java and Python.
                 </p>
@@ -195,69 +190,62 @@ export function AchievementsAndProfiles() {
                   href={PERSONAL_INFO.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[38px] items-center gap-2 rounded-lg border-[1.5px] border-[#4D5D51] bg-[#D4E0D7] px-3.5 py-2 text-xs font-semibold text-[#172033] shadow-sm transition-colors hover:border-[#39473D] hover:bg-[#C2D3C6]"
+                  className="inline-flex items-center gap-2 rounded-md bg-ink px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-ink/85"
                 >
-                  <GitHubIcon className="h-4 w-4 text-[#172033]" />
+                  <GitHubIcon className="h-4 w-4" />
                   <span>GitHub</span>
-                  <ExternalLink className="h-3 w-3 text-[#172033]" aria-hidden="true" />
+                  <ExternalLink className="h-3 w-3" aria-hidden="true" />
                 </a>
                 <a
                   href={PERSONAL_INFO.leetcodeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[38px] items-center gap-2 rounded-lg border-[1.5px] border-[#8B5E3C] bg-[#E8C59E] px-3.5 py-2 text-xs font-semibold text-[#172033] shadow-sm transition-colors hover:border-[#6B4427] hover:bg-[#DDB282]"
+                  className="inline-flex items-center gap-2 rounded-md border border-hairline bg-paper px-3.5 py-2 text-xs font-medium text-ink transition-colors hover:border-ink/35 hover:bg-stone"
                 >
-                  <LeetCodeIcon className="h-4 w-4 text-[#172033]" />
+                  <LeetCodeIcon className="h-4 w-4" />
                   <span>LeetCode</span>
-                  <ExternalLink className="h-3 w-3 text-[#172033]" aria-hidden="true" />
+                  <ExternalLink className="h-3 w-3" aria-hidden="true" />
                 </a>
                 <a
                   href={PERSONAL_INFO.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[38px] items-center gap-2 rounded-lg border-[1.5px] border-[#6E5843] bg-[#EFE2D0] px-3.5 py-2 text-xs font-semibold text-[#172033] shadow-sm transition-colors hover:border-[#4A3222] hover:bg-[#E2CEB4]"
+                  className="inline-flex items-center gap-2 rounded-md border border-hairline bg-paper px-3.5 py-2 text-xs font-medium text-ink transition-colors hover:border-ink/35 hover:bg-stone"
                 >
-                  <LinkedInIcon className="h-4 w-4 text-[#172033]" />
+                  <LinkedInIcon className="h-4 w-4" />
                   <span>LinkedIn</span>
-                  <ExternalLink className="h-3 w-3 text-[#172033]" aria-hidden="true" />
+                  <ExternalLink className="h-3 w-3" aria-hidden="true" />
                 </a>
               </div>
             </div>
 
-            <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {repos.map((repo) => (
                 <a
                   key={repo.name}
                   href={repo.html_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex min-w-0 flex-col justify-between overflow-hidden rounded-xl border border-brown-border bg-sand p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-brown-dark hover:bg-cream hover:shadow-card"
+                  className="group flex min-w-0 flex-col justify-between overflow-hidden rounded-xl border border-hairline bg-paper p-4 transition-colors hover:border-accent/50 hover:bg-surface"
                 >
                   <div className="min-w-0">
                     <div className="flex min-w-0 items-start justify-between gap-2">
-                      <div className="flex min-w-0 flex-1 items-center gap-2 font-mono text-xs font-semibold text-espresso group-hover:text-brown-dark">
-                        <FolderGit2 className="h-4 w-4 shrink-0 text-brown" aria-hidden="true" />
+                      <div className="flex min-w-0 flex-1 items-center gap-2 font-mono text-xs font-semibold text-ink group-hover:text-accent">
+                        <FolderGit2 className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
                         <span className="truncate">{repo.name}</span>
                       </div>
                       <ExternalLink
-                        className="h-3.5 w-3.5 shrink-0 text-espresso-subtle transition-colors group-hover:text-brown-dark"
+                        className="h-3.5 w-3.5 shrink-0 text-ink-subtle opacity-70 transition-opacity group-hover:text-accent group-hover:opacity-100"
                         aria-hidden="true"
                       />
                     </div>
-                    <p className="mt-2 line-clamp-3 break-words text-xs leading-relaxed text-espresso-muted">
+                    <p className="mt-2 line-clamp-3 break-words text-xs leading-relaxed text-ink-muted">
                       {repo.description || 'Source code and documentation available on GitHub.'}
                     </p>
                   </div>
 
-                  <div className="mt-4 flex items-center justify-between border-t border-hairline pt-2.5 font-mono text-[11px] text-espresso-subtle">
-                    <span className="inline-flex items-center gap-1.5 font-medium text-espresso">
-                      <span>{repo.language || 'Code'}</span>
-                      {repo.homepage && (
-                        <span className="rounded border border-sage-border bg-sage-soft px-1.5 py-0.5 text-[10px] font-semibold text-sage-darker">
-                          Live
-                        </span>
-                      )}
-                    </span>
+                  <div className="mt-4 flex items-center justify-between border-t border-hairline pt-2.5 font-mono text-[11px] text-ink-subtle">
+                    <span>{repo.language || 'Code'}</span>
                     <span>
                       Updated{' '}
                       {new Date(repo.updated_at).toLocaleDateString('en-US', {
@@ -270,7 +258,7 @@ export function AchievementsAndProfiles() {
               ))}
             </div>
 
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-hairline pt-4 text-xs text-espresso-subtle">
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-2 text-xs text-ink-subtle">
               <span>
                 Data status:{' '}
                 {dataSource === 'live'
@@ -281,9 +269,9 @@ export function AchievementsAndProfiles() {
                 href={`${PERSONAL_INFO.githubUrl}?tab=repositories`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border-[1.5px] border-[#6E5843] bg-[#EFE2D0] px-3 py-1.5 font-mono font-semibold text-[#172033] transition-colors hover:border-[#4A3222] hover:bg-[#DFC6A6]"
+                className="font-mono font-medium text-accent hover:underline"
               >
-                <span>View all {publicRepoCount} repositories on GitHub →</span>
+                View all {publicRepoCount} repositories on GitHub →
               </a>
             </div>
           </div>

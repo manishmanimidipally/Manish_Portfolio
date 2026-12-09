@@ -9,15 +9,15 @@ interface ArchitectureDiagramProps {
 export function ArchitectureDiagram({ type, compact = false }: ArchitectureDiagramProps) {
   return (
     <div
-      className={`rounded-lg border border-brown-border bg-card ${
-        compact ? 'p-3.5' : 'p-5 sm:p-6'
+      className={`rounded-lg border border-hairline bg-paper ${
+        compact ? 'p-4' : 'p-5 sm:p-6'
       }`}
     >
       <div className="mb-3 flex items-center justify-between border-b border-hairline pb-2">
-        <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-espresso-subtle">
+        <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-ink-subtle">
           Architecture Diagram
         </span>
-        <span className="font-mono text-[11px] font-semibold text-brown-dark">
+        <span className="font-mono text-[11px] text-accent">
           {type === 'train-fullstack' && 'Full-Stack Spring Boot + React'}
           {type === 'hotel-api' && '4-Layer Spring Boot'}
           {type === 'event-jdbc' && '3-Layer Core Java + DAO'}
@@ -28,40 +28,40 @@ export function ArchitectureDiagram({ type, compact = false }: ArchitectureDiagr
       {type === 'train-fullstack' && (
         <div className="space-y-2.5 font-mono text-xs">
           <div className="flex flex-col items-stretch gap-2 sm:flex-row sm:items-center">
-            <div className="flex-1 rounded-md border border-brown-border bg-sand px-3 py-2 text-center">
-              <div className="font-semibold text-espresso">React 18 + Vite</div>
-              <div className="text-[11px] text-espresso-subtle">
+            <div className="flex-1 rounded-md border border-hairline bg-surface px-3 py-2 text-center">
+              <div className="font-semibold text-ink">React 18 + Vite</div>
+              <div className="text-[11px] text-ink-subtle">
                 AWS Amplify · Passenger &amp; Admin UI
               </div>
             </div>
-            <ArrowRight className="mx-auto h-3.5 w-3.5 shrink-0 rotate-90 text-brown sm:rotate-0" />
-            <div className="flex-1 rounded-md border border-sage-border bg-sage-soft px-3 py-2 text-center">
-              <div className="font-semibold text-sage-darker">Spring Security + JWT</div>
-              <div className="text-[11px] text-espresso-muted">9 REST Controllers</div>
+            <ArrowRight className="mx-auto h-3.5 w-3.5 shrink-0 rotate-90 text-accent sm:rotate-0" />
+            <div className="flex-1 rounded-md border border-accent-border bg-accent-soft px-3 py-2 text-center">
+              <div className="font-semibold text-accent">Spring Security + JWT</div>
+              <div className="text-[11px] text-ink-muted">9 REST Controllers</div>
             </div>
           </div>
 
           <div className="flex items-center justify-center">
-            <ArrowDown className="h-3.5 w-3.5 text-espresso-subtle" />
+            <ArrowDown className="h-3.5 w-3.5 text-ink-subtle" />
           </div>
 
           <div className="flex flex-col items-stretch gap-2 sm:flex-row sm:items-center">
-            <div className="flex-1 rounded-md border border-brown-border bg-sand px-3 py-2 text-center">
-              <div className="font-semibold text-espresso">16 Services · Locking</div>
-              <div className="text-[11px] text-espresso-subtle">
+            <div className="flex-1 rounded-md border border-hairline bg-surface px-3 py-2 text-center">
+              <div className="font-semibold text-ink">16 Services · Locking</div>
+              <div className="text-[11px] text-ink-subtle">
                 PESSIMISTIC_WRITE · FIFO Waitlist
               </div>
             </div>
-            <ArrowRight className="mx-auto h-3.5 w-3.5 shrink-0 rotate-90 text-espresso-subtle sm:rotate-0" />
-            <div className="flex-1 rounded-md border border-brown-border bg-brown-soft px-3 py-2 text-center">
-              <div className="font-semibold text-brown-dark">MySQL 8 + Spring Data JPA</div>
-              <div className="text-[11px] text-espresso-muted">16 Normalized Entities</div>
+            <ArrowRight className="mx-auto h-3.5 w-3.5 shrink-0 rotate-90 text-ink-subtle sm:rotate-0" />
+            <div className="flex-1 rounded-md border border-hairline bg-stone px-3 py-2 text-center">
+              <div className="font-semibold text-ink">MySQL 8 + Spring Data JPA</div>
+              <div className="text-[11px] text-ink-subtle">16 Normalized Entities</div>
             </div>
           </div>
 
-          <div className="rounded-md border border-dashed border-brown-border bg-sand/70 px-3 py-1.5 text-center text-[11px] text-espresso-subtle">
-            Cross-Cutting: <span className="font-semibold text-espresso">OpenAPI / Swagger UI</span>{' '}
-            · @RestControllerAdvice · PDF E-Tickets
+          <div className="rounded-md border border-dashed border-ink/20 bg-surface/80 px-3 py-1.5 text-center text-[11px] text-ink-subtle">
+            Cross-Cutting: <span className="text-ink">OpenAPI / Swagger UI</span> ·{' '}
+            @RestControllerAdvice · PDF E-Tickets
           </div>
         </div>
       )}
@@ -69,41 +69,41 @@ export function ArchitectureDiagram({ type, compact = false }: ArchitectureDiagr
       {type === 'hotel-api' && (
         <div className="space-y-2.5 font-mono text-xs">
           <div className="flex flex-col items-stretch gap-2 sm:flex-row sm:items-center">
-            <div className="flex-1 rounded-md border border-brown-border bg-sand px-3 py-2 text-center">
-              <div className="font-semibold text-espresso">Controller Layer</div>
-              <div className="text-[11px] text-espresso-subtle">
+            <div className="flex-1 rounded-md border border-hairline bg-surface px-3 py-2 text-center">
+              <div className="font-semibold text-ink">Controller Layer</div>
+              <div className="text-[11px] text-ink-subtle">
                 RoomController · BookingController
               </div>
             </div>
-            <ArrowRight className="mx-auto h-3.5 w-3.5 shrink-0 rotate-90 text-brown sm:rotate-0" />
-            <div className="flex-1 rounded-md border border-brown-border bg-brown-soft px-3 py-2 text-center">
-              <div className="font-semibold text-brown-dark">Service Layer</div>
-              <div className="text-[11px] text-espresso-muted">
+            <ArrowRight className="mx-auto h-3.5 w-3.5 shrink-0 rotate-90 text-accent sm:rotate-0" />
+            <div className="flex-1 rounded-md border border-accent-border bg-accent-soft px-3 py-2 text-center">
+              <div className="font-semibold text-accent">Service Layer</div>
+              <div className="text-[11px] text-ink-muted">
                 @Transactional · Overlap Check
               </div>
             </div>
           </div>
 
           <div className="flex items-center justify-center">
-            <ArrowDown className="h-3.5 w-3.5 text-espresso-subtle" />
+            <ArrowDown className="h-3.5 w-3.5 text-ink-subtle" />
           </div>
 
           <div className="flex flex-col items-stretch gap-2 sm:flex-row sm:items-center">
-            <div className="flex-1 rounded-md border border-brown-border bg-sand px-3 py-2 text-center">
-              <div className="font-semibold text-espresso">Spring Data JPA</div>
-              <div className="text-[11px] text-espresso-subtle">
+            <div className="flex-1 rounded-md border border-hairline bg-surface px-3 py-2 text-center">
+              <div className="font-semibold text-ink">Spring Data JPA</div>
+              <div className="text-[11px] text-ink-subtle">
                 RoomRepository · BookingRepository
               </div>
             </div>
-            <ArrowRight className="mx-auto h-3.5 w-3.5 shrink-0 rotate-90 text-espresso-subtle sm:rotate-0" />
-            <div className="flex-1 rounded-md border border-sage-border bg-sage-soft px-3 py-2 text-center">
-              <div className="font-semibold text-sage-darker">MySQL 8 + Hibernate</div>
-              <div className="text-[11px] text-espresso-muted">Room &amp; Booking Entities</div>
+            <ArrowRight className="mx-auto h-3.5 w-3.5 shrink-0 rotate-90 text-ink-subtle sm:rotate-0" />
+            <div className="flex-1 rounded-md border border-hairline bg-stone px-3 py-2 text-center">
+              <div className="font-semibold text-ink">MySQL 8 + Hibernate</div>
+              <div className="text-[11px] text-ink-subtle">Room &amp; Booking Entities</div>
             </div>
           </div>
 
-          <div className="rounded-md border border-dashed border-brown-border bg-sand/70 px-3 py-1.5 text-center text-[11px] text-espresso-subtle">
-            Cross-Cutting: <span className="font-semibold text-espresso">@ControllerAdvice GlobalExceptionHandler</span> · DTO Contracts
+          <div className="rounded-md border border-dashed border-ink/20 bg-surface/80 px-3 py-1.5 text-center text-[11px] text-ink-subtle">
+            Cross-Cutting: <span className="text-ink">@ControllerAdvice GlobalExceptionHandler</span> · DTO Contracts
           </div>
         </div>
       )}
@@ -111,31 +111,31 @@ export function ArchitectureDiagram({ type, compact = false }: ArchitectureDiagr
       {type === 'event-jdbc' && (
         <div className="space-y-2.5 font-mono text-xs">
           <div className={`grid gap-2 ${compact ? 'grid-cols-1' : 'sm:grid-cols-3'}`}>
-            <div className="min-w-0 rounded-md border border-brown-border bg-sand px-2.5 py-2 text-center">
-              <div className="font-semibold text-espresso">Main / CLI</div>
-              <div className="text-[11px] text-espresso-subtle">5 Core Workflows</div>
+            <div className="min-w-0 rounded-md border border-hairline bg-surface px-2.5 py-2 text-center">
+              <div className="font-semibold text-ink">Main / CLI</div>
+              <div className="text-[11px] text-ink-subtle">5 Core Workflows</div>
             </div>
-            <div className="min-w-0 rounded-md border border-brown-border bg-brown-soft px-2.5 py-2 text-center">
-              <div className="font-semibold text-brown-dark">Service Layer</div>
-              <div className="text-[11px] text-espresso-muted">
+            <div className="min-w-0 rounded-md border border-accent-border bg-accent-soft px-2.5 py-2 text-center">
+              <div className="font-semibold text-accent">Service Layer</div>
+              <div className="text-[11px] text-ink-muted">
                 User · Event · Booking
               </div>
             </div>
-            <div className="min-w-0 rounded-md border border-brown-border bg-sand px-2.5 py-2 text-center">
-              <div className="font-semibold text-espresso">DAO / DAOImpl</div>
-              <div className="break-words text-[11px] text-espresso-subtle">PreparedStatement</div>
+            <div className="min-w-0 rounded-md border border-hairline bg-surface px-2.5 py-2 text-center">
+              <div className="font-semibold text-ink">DAO / DAOImpl</div>
+              <div className="break-words text-[11px] text-ink-subtle">PreparedStatement</div>
             </div>
           </div>
 
           <div className="flex items-center justify-center">
-            <ArrowDown className="h-3.5 w-3.5 text-espresso-subtle" />
+            <ArrowDown className="h-3.5 w-3.5 text-ink-subtle" />
           </div>
 
-          <div className="rounded-md border border-sage-border bg-sage-soft px-3 py-2 text-center">
-            <div className="font-semibold text-sage-darker">
+          <div className="rounded-md border border-hairline bg-stone px-3 py-2 text-center">
+            <div className="font-semibold text-ink">
               MySQL Relational Schema (6 FK-Linked Tables)
             </div>
-            <div className="mt-0.5 text-[11px] text-espresso-muted">
+            <div className="mt-0.5 text-[11px] text-ink-subtle">
               users · admins · events · seats · bookings · payments
             </div>
           </div>
@@ -145,30 +145,30 @@ export function ArchitectureDiagram({ type, compact = false }: ArchitectureDiagr
       {type === 'breast-cancer-ml' && (
         <div className="space-y-2.5 font-mono text-xs">
           <div className="flex flex-col items-stretch gap-2 sm:flex-row sm:items-center">
-            <div className="flex-1 rounded-md border border-brown-border bg-sand px-2.5 py-2 text-center">
-              <div className="font-semibold text-espresso">Preprocessing</div>
-              <div className="text-[11px] text-espresso-subtle">StandardScaler + SMOTE</div>
+            <div className="flex-1 rounded-md border border-hairline bg-surface px-2.5 py-2 text-center">
+              <div className="font-semibold text-ink">Preprocessing</div>
+              <div className="text-[11px] text-ink-subtle">StandardScaler + SMOTE</div>
             </div>
-            <ArrowRight className="mx-auto h-3.5 w-3.5 shrink-0 rotate-90 text-sage-dark sm:rotate-0" />
-            <div className="flex-1 rounded-md border border-sage-border bg-sage-soft px-2.5 py-2 text-center">
-              <div className="font-semibold text-sage-darker">Level 1 Base (4)</div>
-              <div className="text-[11px] text-espresso-muted">LR · SVM · KNN · RF</div>
+            <ArrowRight className="mx-auto h-3.5 w-3.5 shrink-0 rotate-90 text-accent sm:rotate-0" />
+            <div className="flex-1 rounded-md border border-accent-border bg-accent-soft px-2.5 py-2 text-center">
+              <div className="font-semibold text-accent">Level 1 Base (4)</div>
+              <div className="text-[11px] text-ink-muted">LR · SVM · KNN · RF</div>
             </div>
           </div>
 
           <div className="flex items-center justify-center">
-            <ArrowDown className="h-3.5 w-3.5 text-espresso-subtle" />
+            <ArrowDown className="h-3.5 w-3.5 text-ink-subtle" />
           </div>
 
           <div className="flex flex-col items-stretch gap-2 sm:flex-row sm:items-center">
-            <div className="flex-1 rounded-md border border-brown-border bg-sand px-2.5 py-2 text-center">
-              <div className="font-semibold text-espresso">Level 2 Meta (2)</div>
-              <div className="text-[11px] text-espresso-subtle">LR · Gradient Boosting</div>
+            <div className="flex-1 rounded-md border border-hairline bg-surface px-2.5 py-2 text-center">
+              <div className="font-semibold text-ink">Level 2 Meta (2)</div>
+              <div className="text-[11px] text-ink-subtle">LR · Gradient Boosting</div>
             </div>
-            <ArrowRight className="mx-auto h-3.5 w-3.5 shrink-0 rotate-90 text-espresso-subtle sm:rotate-0" />
-            <div className="flex-1 rounded-md border border-brown-border bg-brown-soft px-2.5 py-2 text-center">
-              <div className="font-semibold text-brown-dark">Level 3 Output</div>
-              <div className="text-[11px] text-espresso-muted">97.5% CV · 0.99 AUC</div>
+            <ArrowRight className="mx-auto h-3.5 w-3.5 shrink-0 rotate-90 text-ink-subtle sm:rotate-0" />
+            <div className="flex-1 rounded-md border border-hairline bg-stone px-2.5 py-2 text-center">
+              <div className="font-semibold text-ink">Level 3 Output</div>
+              <div className="text-[11px] text-ink-subtle">97.5% CV · 0.99 AUC</div>
             </div>
           </div>
         </div>

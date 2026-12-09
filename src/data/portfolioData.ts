@@ -23,8 +23,8 @@ export const PERSONAL_INFO = {
   githubUsername: 'manishmanimidipally',
   linkedinUrl: 'https://www.linkedin.com/in/manish-mamidipally-334ab4313/',
   leetcodeUrl: 'https://leetcode.com/u/MAMIDIPALLY_MANISH',
-  resumePath: '/Mamidipally_Manish_Resume.pdf',
-  resumeFileName: 'Mamidipally_Manish_Resume.pdf',
+  resumePath: '/Manish_Mamidipally_Resume.pdf',
+  resumeFileName: 'Manish_Mamidipally_Resume.pdf',
   heroSummary:
     "I'm a Computer Science graduate passionate about building reliable backend applications, solving problems, and developing practical software solutions using Java and modern technologies.",
   availabilityLabel: 'Open to Opportunities',
@@ -52,14 +52,14 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     id: 'languages',
     title: 'Programming Languages',
     description: 'Core languages used across backend engineering, data workflows, and DSA.',
-    items: ['Java', 'Python', 'SQL', 'C'],
+    items: ['Java', 'JavaScript', 'SQL', 'Python', 'C'],
   },
   {
     id: 'core-java',
     title: 'Core Java',
     description: 'Foundational object-oriented design, concurrency, and database connectivity.',
     items: [
-      'OOP',
+      'OOP Concepts',
       'Collections Framework',
       'Exception Handling',
       'Multithreading',
@@ -73,12 +73,12 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     description: 'Building layered, secure REST services and ORM-backed persistence.',
     items: [
       'Spring Boot',
-      'Spring',
+      'Spring Framework',
       'Spring Security',
-      'JWT',
       'Hibernate',
       'Spring Data JPA',
       'REST APIs',
+      'JWT Authentication',
       'Swagger / OpenAPI',
     ],
   },
@@ -90,15 +90,15 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   },
   {
     id: 'frontend',
-    title: 'Frontend',
+    title: 'Frontend Technologies',
     description: 'Clean, responsive interfaces for full-stack web applications.',
-    items: ['React', 'JavaScript', 'HTML', 'CSS', 'Tailwind CSS', 'Bootstrap'],
+    items: ['React.js', 'HTML', 'CSS', 'Tailwind CSS', 'Bootstrap'],
   },
   {
     id: 'tools',
     title: 'Tools',
     description: 'Daily development, build automation, and version control environment.',
-    items: ['Git', 'GitHub', 'Maven', 'Eclipse', 'IntelliJ IDEA', 'VS Code'],
+    items: ['Git', 'GitHub', 'Maven', 'VS Code', 'IntelliJ IDEA', 'Eclipse'],
   },
   {
     id: 'additional',
@@ -340,10 +340,24 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
 
 export const INTERNSHIP_EXPERIENCE: ExperienceItem[] = [
   {
+    role: 'Java Full Stack Trainee',
+    company: 'Codegnan',
+    duration: 'July 2026 – December 2026',
+    badgeLabel: 'Training',
+    highlights: [
+      'Completed Java Full Stack Development training covering frontend and backend development.',
+      'Gained practical knowledge of building full-stack web applications.',
+      'Worked with Java, Spring Boot, React.js, SQL, and MySQL.',
+      'Learned REST API development, database connectivity, and frontend-backend integration.',
+      'Practiced Java programming, object-oriented programming, and application development through hands-on implementations.',
+    ],
+  },
+  {
     role: 'Data Science Intern (Python)',
     company: 'SkillAudit.ai',
     location: 'Remote',
     duration: 'July 2026 (1 Month)',
+    badgeLabel: 'Internship',
     highlights: [
       'Completed 4 guided end-to-end mini-projects within a 1-month intensive internship track.',
       'Authored Python scripts using Pandas and Scikit-Learn for data cleaning, exploratory data analysis, and feature engineering.',
